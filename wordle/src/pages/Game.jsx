@@ -63,7 +63,7 @@ export default function Game({ wins, onWin }) {
     // Win / lose / keep going
     if (guess === targetWord) {
       setStatus("won");
-      setMessage({ text: "You did it! I LOVE YOU😘", type: "win" });
+      setMessage({ text: "You did it!", type: "win" });
       onWin();
     } else if (newGuesses.length >= MAX_ATTEMPTS) {
       setStatus("lost");

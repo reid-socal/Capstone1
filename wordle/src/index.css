@@ -1,111 +1,336 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
+/* ========== WORDLY STYLES ========== */
+* {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  padding: 0;
   box-sizing: border-box;
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #fff;
+  padding: 20px;
+}
+.app {
+  min-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* Navigation */
+.nav {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.nav a {
+  color: #aaa;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
 }
-p {
-  margin: 0;
+.nav a:hover {
+  color: #fff;
+}
+.nav a.active {
+  color: #fff;
+  border-bottom-color: #538d4e;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+header p {
+  color: #aaa;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Game Board */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+.cell {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #3a3a5a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.cell.correct {
+  background-color: #538d4e;
+  border-color: #538d4e;
+}
+.cell.present {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+}
+.cell.absent {
+  background-color: #3a3a5a;
+  border-color: #3a3a5a;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+#guess-input {
+  padding: 12px 20px;
+  font-size: 1.2rem;
+  border: 2px solid #3a3a5a;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
+  text-transform: uppercase;
+  width: 200px;
+}
+#guess-input:focus {
+  outline: none;
+  border-color: #538d4e;
+}
+#guess-btn {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  background: #538d4e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+#guess-btn:hover {
+  background: #6aa85e;
+}
+#guess-btn:disabled {
+  background: #3a3a5a;
+  cursor: not-allowed;
+}
+
+/* On-screen keyboard */
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.key {
+  width: 36px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #5a5a7a;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background 0.3s;
+}
+.key.correct { background: #538d4e; }
+.key.present { background: #b59f3b; }
+.key.absent  { background: #2a2a40; color: #777; }
+
+/* Message */
+.message {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  min-height: 30px;
+}
+.message.win {
+  color: #538d4e;
+  animation: pop 0.5s ease;
+}
+.message.lose {
+  color: #e74c3c;
+}
+
+/* Dictionary clue */
+.definition {
+  max-width: 420px;
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 20px;
+  min-height: 24px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  color: #aaa;
+}
+
+/* New Game Button */
+.new-game {
+  padding: 12px 30px;
+  font-size: 1rem;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #3a3a5a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.new-game:hover {
+  background: #3a3a5a;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding: 20px;
+  color: #555;
+}
+
+/* Home / About / Not Found pages */
+.page {
+  max-width: 480px;
+  text-align: left;
+  line-height: 1.6;
+  color: #ddd;
+}
+.page h2 {
+  color: #fff;
+  margin: 20px 0 10px;
+}
+.page p {
+  margin-bottom: 16px;
+}
+.page ul {
+  margin: 0 0 16px 20px;
+}
+.page li {
+  margin-bottom: 8px;
+}
+.page a {
+  color: #6aa85e;
+}
+.page .btn-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 30px;
+  background: #538d4e;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.page .btn-link:hover {
+  background: #6aa85e;
+}
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.swatch.correct { background: #538d4e; }
+.swatch.present { background: #b59f3b; }
+.swatch.absent  { background: #3a3a5a; }
+
+/* Winning row bounces, one tile after another */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-24px); }
+  60% { transform: translateY(-12px); }
+}
+.cell.win-bounce {
+  animation: bounce 0.8s ease;
+}
+
+/* Win message pops in */
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confetti-fall linear forwards;
+}
+@keyframes confetti-fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  .cell.win-bounce, .message.win { animation: none; }
+  .confetti { display: none; }
+}
+
+/* Win image overlay */
+.win-image-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;   /* clicks pass through to the game */
+  z-index: 900;           /* above the page, below the confetti (1000) */
+  visibility: hidden;
+}
+.win-image-wrap.show {
+  visibility: visible;
+}
+.win-image-wrap img {
+  max-width: 70vw;
+  max-height: 70vh;
+  border-radius: 16px;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.3) rotate(-8deg);
+}
+.win-image-wrap.show img {
+  animation: image-pop 0.8s ease forwards;
+}
+@keyframes image-pop {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+  70%  { opacity: 1; transform: scale(1.1) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
